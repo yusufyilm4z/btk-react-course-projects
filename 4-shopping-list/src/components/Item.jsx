@@ -1,0 +1,11 @@
+function Item({ item, onDeleteItem, onUpdateItem }) {
+  return (
+    <li>
+      <input type="checkbox" checked={item.completed} on onChange={ () => onUpdateItem(item.id) } />
+      <span style={item.completed ? {textDecoration:"line-through"}: {}}>{item.quantity} { item.title }</span>
+      <button onClick={() => onDeleteItem(item.id)}>X</button>
+    </li>
+  );
+}
+
+export default Item;
